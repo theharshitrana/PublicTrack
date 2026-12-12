@@ -96,7 +96,7 @@
         </div>
 
         <!-- Main -->
-        <main class="container main-grid">
+        <section class="container civic-intro"><div><span class="civic-eyebrow">COMMUNITY WORKSPACE</span><h1>Better streets. Together.</h1><p>Explore local issues, report a problem and follow community progress.</p></div><button class="btn-primary" id="quick-report">Report an issue <i class="fas fa-arrow-right"></i></button></section><main class="container main-grid">
             <!-- Map column -->
             <section class="map-col">
                 <div class="map-topbar">
@@ -240,5 +240,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
         <!-- App JS -->
         <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-    </body>
+    <button id="assistant-open" class="assistant-launch" aria-expanded="false" aria-controls="assistant-panel"><i class="fas fa-comment-dots"></i> <span>Ask PublicTrack</span></button>
+<section id="assistant-panel" class="assistant-panel" hidden aria-label="PublicTrack assistant"><header><div><strong>PublicTrack Assistant</strong><small>Guided civic help · English / Hindi</small></div><button id="assistant-close" class="icon-btn" aria-label="Close assistant">✕</button></header><div id="assistant-messages" role="log" aria-live="polite"><p>Hi! I can help you report an issue, choose a category or understand complaint statuses.</p></div><div class="assistant-chips"><button type="button">Report an issue</button><button type="button">Check status</button><button type="button">हिंदी सहायता</button></div><form id="assistant-form"><input id="assistant-input" aria-label="Your question" maxlength="300" placeholder="Ask a question…" required><button class="btn-primary" type="submit">Send</button></form></section>
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script></body>
 </html>
