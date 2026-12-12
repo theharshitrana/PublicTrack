@@ -445,7 +445,7 @@
         // ==================== HELPER FUNCTIONS ====================
         function showMessage(text, options = {}) {
             messageEl.hidden = false;
-            messageEl.innerHTML = `<span>${text}</span>`;
+            messageEl.textContent = text;
             
             if (options.retry) {
                 const btn = document.createElement('button');

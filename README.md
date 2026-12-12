@@ -173,11 +173,11 @@ Installation
 
         python app.py
         
-        🔑 Default Admin Credentials
+        🔑 Administrator Setup
 
         Email: admin@publictrack.org
 
-        Password: Admin@123
+        Password: Set ADMIN_PASSWORD securely in your environment (minimum 16 characters).
 
 📊 API Endpoints
 
@@ -248,3 +248,7 @@ Admin User
     • Login Issues: Ensure the .env SECRET_KEY is set. If locked out, use the default fallback credentials.
 
     • Port in use: The app will automatically attempt to find the next available port if 5000 is occupied.
+
+## Render deployment
+
+Use a free Python web service with PostgreSQL/PostGIS, `pip install -r requirements.txt`, and `gunicorn -w 1 --threads 8 --bind 0.0.0.0:$PORT wsgi:app`. Set `DATABASE_URL`, `FLASK_ENV=production`, a random `SECRET_KEY` of at least 32 characters, and `ADMIN_PASSWORD` of at least 16 characters. `ADMIN_EMAIL` defaults to admin@publictrack.org. Health endpoint: `/health`. Reports persist in PostgreSQL; `/api/exported-issues` reads the current database rather than relying on ephemeral disk. Do not use the old default credentials; rotate any passwords previously committed. Free Render Postgres expires in 30 days; use an external persistent free database for longer-lived demos.

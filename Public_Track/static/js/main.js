@@ -254,9 +254,9 @@ document.addEventListener('DOMContentLoaded', () => {
       <div style="display: flex; align-items: flex-start; gap: 8px;">
         <div style="font-size: 16px; margin-top: 2px;">${typeIcon}</div>
         <div style="flex: 1;">
-          <div style="font-weight: 600; color: var(--text);">${conciseAddress}</div>
+          <div style="font-weight: 600; color: var(--text);">${escapeHtml(conciseAddress)}</div>
           <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">
-            ${typeLabel} • ${result.display_name.length > 80 ? result.display_name.substring(0, 80) + '...' : result.display_name}
+            ${typeLabel} • ${escapeHtml(result.display_name.length > 80 ? result.display_name.substring(0, 80) + '...' : result.display_name)}
           </div>
         </div>
       </div>
@@ -396,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
         address: addressHidden.value || 'Map location'
       };
       
-      console.log('Submitting issue data:', issueData); // Debug log
+      
       
       const response = await fetch('/api/issues', {
         method: 'POST',
@@ -458,6 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
       addIssueMarker(issue, true); 
       showMessage('New issue posted — map updated', { timeout: 2400 }); 
     });
+    socket.on('issue_updated', () => fetchIssues());
     socket.on('disconnect', () => console.log('Socket disconnected'));
   } catch (e) { 
     console.warn('Socket.io not available:', e); 

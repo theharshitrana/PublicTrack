@@ -337,7 +337,7 @@
             errorContainer.innerHTML = `
                 <div class="error-message">
                     <i class="fas fa-exclamation-circle"></i>
-                    ${message}
+                    ${String(message).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
                 </div>
             `;
             
@@ -362,7 +362,7 @@
             loadingOverlay.setAttribute('aria-hidden', 'false');
             
             try {
-                console.log('Attempting login with:', email);
+                
                 
                 const response = await fetch('/api/admin/login', {
                     method: 'POST',
@@ -376,7 +376,7 @@
                 });
                 
                 const data = await response.json();
-                console.log('Login response:', data);
+                
                 
                 if (response.ok && data.success) {
                     // Store admin session
