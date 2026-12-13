@@ -306,6 +306,34 @@ def create_app(config_class=config):
             app.logger.error(f"Error reading exported data: {str(e)}")
             return jsonify({'error': 'Could not read exported data'}), 500
 
+    # Public metadata and aggregate analytics; never expose account identifiers.
+    @app.route('/api/categories', methods=['GET'])
+    def categories():
+        return jsonify(['roads', 'water', 'garbage', 'lighting', 'safety', 'obstructions'])
+
+    @app.route('/api/issues/<int:issue_id>', methods=['GET'])
+    @limiter.limit("60/minute")
+    def issue_detail(issue_id):
+        issue = db.session.get(Issue, issue_id)
+        if issue is None:
+            return jsonify({'error': 'Issue not found'}), 404
+        return jsonify({key: value for key, value in issue.to_dict().items()
+                        if key not in {'user_id', 'resolved_by'}})
+
+    @app.route('/api/analytics/status', methods=['GET'])
+    @limiter.limit("30/minute")
+    def status_analytics():
+        from sqlalchemy import func
+        rows = db.session.query(Issue.status, func.count(Issue.id)).group_by(Issue.status).all()
+        return jsonify(dict(rows))
+
+    @app.route('/api/analytics/categories', methods=['GET'])
+    @limiter.limit("30/minute")
+    def category_analytics():
+        from sqlalchemy import func
+        rows = db.session.query(Issue.category, func.count(Issue.id)).group_by(Issue.category).all()
+        return jsonify(dict(rows))
+
     # Initialize database and export existing data - COMPLETELY AUTOMATIC
     with app.app_context():
         try:
